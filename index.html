@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margen para autores</title>
+<meta name="claude:search" content="Web sencilla para autores del taller Margen y el sello Extrarradio. Fondo blanco y una sola cosa por pantalla: escribe con las notas de tus lectores al margen, lee a otros autores para que te lean, envía tu libro a Extrarradio y mira cuánto cobras por tus ventas en librerías. Diseño claro y tranquilo, con un azul suave para la acción principal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+/* VOICE  calma: mucho blanco, una frase, un botón; nada compite.
+   IDEA   una hoja en blanco con lo justo para dar el siguiente paso.
+   PICTURE la propia frase principal, grande y sola, y el texto del libro cuando se abre.
+   COLOUR blanco, gris cálido para el texto, azul suave solo para el botón y la IA; sin bloques oscuros, también con el visor en modo oscuro.
+   TYPE   Bricolage Grotesque para la interfaz, Literata para el libro.
+   LAYOUT una columna centrada de 640px; el capítulo se abre a 1000px con las notas al lado. */
+:root{color-scheme:light;--bg:#fff;--fg:#2B2724;--mid:#6B645C;--rule:#ECE9E4;--soft:#F7F5F2;--blue:#3B63D6;--bluebg:#EEF2FD;--hi:#FBF0CF;--pink:#FF3EA5}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff}
+body{margin:0;color:var(--fg);font:18px/1.6 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,38px)}
+h2{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+.col{max-width:640px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.mg{display:inline-flex;align-items:center;gap:.3em;font-weight:700;letter-spacing:-.04em;font-size:24px;text-decoration:none;color:var(--fg)}
+.mg::before{content:"";width:3px;height:1em;background:var(--blue);border-radius:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav a{text-decoration:none;color:var(--mid);font-size:16px;padding:8px 0;border-bottom:2px solid transparent}
+nav a[aria-current=page]{color:var(--fg);border-color:var(--blue)}
+nav a:hover{color:var(--fg)}
+nav a.done::after{content:" ✓";color:var(--mid)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+main{padding:clamp(48px,10vh,110px) 0 80px}
+.lede{font-size:20px;color:var(--mid);margin-top:14px}
+.go{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;background:var(--blue);color:#fff;font:600 18px 'Bricolage Grotesque',sans-serif;cursor:pointer;text-decoration:none;border-radius:26px}
+.btn:hover{background:#2F54BE}
+.btn.sm{min-height:40px;padding:0 16px;font-size:16px;border-radius:20px}
+.btn.light{background:var(--bluebg);color:var(--blue)}
+.link{background:none;border:0;padding:6px 0;font:inherit;font-size:16px;color:var(--mid);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
+.link:hover{color:var(--fg)}
+.more{margin-top:40px}
+.list{list-style:none;margin:18px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--rule)}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list .r{text-align:right;white-space:nowrap}
+.list .s{grid-column:1/-1;font-size:15px;color:var(--mid)}
+.qa{display:grid;gap:18px;margin-top:18px}
+.qa h3{font-size:18px}
+.qa p{color:var(--mid);margin-top:4px}
+.small{font-size:15px;color:var(--mid)}
+.xr{position:relative;display:inline-block;font-weight:700;letter-spacing:-.04em}
+.xr::after{content:"";position:absolute;right:-.34em;top:-.02em;width:.24em;height:.24em;border-radius:50%;background:var(--pink)}
+/* capítulo */
+.back{display:inline-block;margin-bottom:20px}
+.ed-top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.chap{font-family:'Literata',Georgia,serif;font-weight:600;font-size:clamp(28px,3.4vw,34px);margin:28px 0 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.ms{font:20px/1.8 'Literata',Georgia,serif;margin:0 0 6px;padding:6px 8px;border-radius:6px;max-width:62ch}
+.ms:focus{outline:none;background:var(--soft)}
+mark{color:inherit;border-radius:3px;background:var(--hi);padding:0 1px}
+mark.a{background:none;text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.notes{display:grid;gap:10px;padding-top:6px}
+.nt{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45}
+.nt .h{font-size:14px;color:var(--mid);margin-bottom:2px}
+.nt.ai{background:var(--bluebg)}
+.nt.ai .h{color:var(--blue)}
+.nt .sug{margin-top:6px;font-family:'Literata',serif}
+.nt del{color:var(--mid)}
+.nt ins{text-decoration:none;color:var(--blue);font-weight:600}
+.nt .acts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;align-items:center}
+.nt .rep{margin-top:8px;color:var(--mid)}
+.nt input{font:16px 'Bricolage Grotesque',sans-serif;width:100%;min-height:42px;padding:6px 12px;border:1.5px solid var(--rule);border-radius:10px;margin-top:8px;background:#fff;color:var(--fg)}
+.aimenu{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opinion{background:var(--bluebg);border-radius:12px;padding:16px 20px;margin-bottom:18px;max-width:62ch}
+.opinion ul{margin:8px 0 0;padding-left:20px}
+/* leer */
+.rd .ms{cursor:pointer}
+.rd .ms:hover{background:var(--soft)}
+.mine{margin:0 0 12px 8px;padding:10px 14px;background:var(--soft);border-radius:12px;font-size:16px}
+label{display:grid;gap:8px;font-weight:600;font-size:17px}
+input,textarea{font:18px/1.45 'Bricolage Grotesque',sans-serif;padding:12px 14px;min-height:50px;border:1.5px solid #D6D1C9;border-radius:12px;width:100%;background:#fff;color:var(--fg)}
+textarea{min-height:100px;resize:vertical}
+form.q{display:grid;gap:18px;margin-top:36px}
+.msg{font-size:16px;color:var(--mid)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:var(--fg);border:1px solid var(--rule);box-shadow:0 6px 24px rgba(0,0,0,.08);padding:12px 18px;border-radius:24px;display:flex;gap:14px;align-items:center;z-index:9;font-size:16px;max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:var(--blue);font:inherit;cursor:pointer;min-height:36px;text-decoration:underline}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px;padding-bottom:28px;font-size:14px;color:var(--mid)}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr);gap:2px}.notes{padding:0 0 18px 16px}.ms{font-size:19px}}
+@media(max-width:600px){body{font-size:17px}.lede{font-size:18px}.btn{width:100%}.go{display:grid}nav{gap:2px 16px}nav a{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#" class="mg" id="home">margen</a><nav id="nav" aria-label="Tu camino"></nav></div></header>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap"><span>Maqueta con datos de ejemplo. Nada se guarda ni se envía.</span><button class="link" type="button" id="swap" style="font-size:14px;min-height:32px;padding:0"></button></div></footer>
+<div id="toast" class="toast" hidden role="status"></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const toast=(m,undo)=>{const t=$('toast');t.innerHTML=`<span>${esc(m)}</span>${undo?'<button type="button" id="undo">Deshacer</button>':''}`;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,5000);if(undo)$('undo').onclick=()=>{undo();t.hidden=true}};
+
+let P=[
+'La guardería del polígono cerró en 2009, pero alguien sigue pagando la luz. Lo supe la primera noche que hice la ronda larga: tres ventanas encendidas en la planta de arriba, un rótulo de jirafas despintado y, en la puerta, un candado nuevo.',
+'Amparo me había avisado de que no subiera. Lo dijo sin mirarme, removiendo el café de máquina con el palito de plástico hasta que el palito se dobló. —Esa no es nuestra —dijo—. Esa nave no está en el contrato.',
+'A las tres y diez las luces se apagaron todas a la vez. A las tres y doce se encendieron otra vez, pero solo dos. Me quedé en el coche con el motor apagado, contando. Tenía miedo, mucho miedo, y no sabía por qué.',
+'En el cuaderno de incidencias no había nada. Hojeé las páginas de octubre y de noviembre, la letra apretada de Amparo, la letra redonda del chico de los fines de semana. Rondas sin novedad. Sin novedad. Sin novedad. Alguien había arrancado la hoja del 14.',
+'Volví la noche siguiente con una linterna que no era la de la empresa. El candado seguía allí, pero esta vez estaba abierto, colgando de la argolla como una pregunta. Los peldaños de la escalera estaban limpios. Demasiado limpios para una nave que llevaban cerrada quince años.',
+'Arriba olía a cera de suelos y a algo dulce, como a plastilina. En una de las aulas, las sillitas estaban subidas a las mesas, patas arriba, igual que se dejan antes de fregar. En la pizarra, con tiza amarilla, alguien había escrito la fecha de mañana.'];
+let R=[
+ {id:'r1',p:0,q:'un candado nuevo',w:'Javier',t:'Aquí desconfié por primera vez. Ese «nuevo» hace todo el trabajo.',rep:[]},
+ {id:'r2',p:2,q:'Tenía miedo, mucho miedo, y no sabía por qué.',w:'Irene',t:'Me sobra esta frase. Contar los minutos ya me daba miedo a mí.',rep:[]},
+ {id:'r3',p:3,q:'la hoja del 14',w:'Javier',t:'¿El 14 de qué mes? Me perdí un momento.',rep:[]},
+ {id:'r4',p:5,q:'la fecha de mañana',w:'Irene',t:'Final perfecto. Tuve que seguir leyendo.',rep:[]}];
+const AI={
+ faltas:{name:'Revisar faltas',items:[
+  {id:'a1',p:4,q:'que llevaban cerrada',r:'que llevaba cerrada',t:'«Nave» es singular.'},
+  {id:'a2',p:4,q:'quince años',r:'diecisiete años',t:'Arriba dices que cerró en 2009. Si la historia pasa en 2026, son diecisiete.'}]},
+ suena:{name:'Mejorar cómo suena',items:[
+  {id:'a3',p:2,q:'Tenía miedo, mucho miedo, y no sabía por qué.',r:'',t:'Explica algo que el lector ya siente. Puedes quitarla.'}]},
+ opinion:{name:'Darme su opinión',items:[]}};
+const OPINION=['Engancha desde la primera frase y el final deja con ganas de más.','El párrafo del cuaderno frena un poco. Podría ir más tarde.'];
+let pass=null,st={},openEd=false,aiOpen=false;
+
+let rec={done:1,reading:false,asked:false},RN={},pick=null,showReaders=false;
+const OTH={t:'Sal gorda',a:'Javier',txt:['El camión de la sal llegó a las seis, como todos los martes, y Benito lo esperó con las manos en los bolsillos y la gorra calada hasta las cejas. Nadie en Villacañas descarga sal con gorra en diciembre.','—Viene ligero —dijo el conductor, y escupió—. Diez sacos menos.','Benito no contestó. Contó los sacos dos veces, firmó el albarán con la letra de su padre y, cuando el camión se fue, se quedó mirando las rodadas en la escarcha, que no iban hacia la carretera sino hacia la balsa.']};
+const READERS=[['Irene',18],['Javier',18],['Marta',18],['Óscar',18],['Lola',8],['Iván',4]];
+const DONE=18,TOTAL=22,GOAL=8;
+
+const NET=20/1.04,cut=t=>NET-NET*(t==='n'?.40:.35)-3.40-NET*.2;
+const SHOPS=[['Tinta Roja',[[8,'n',1],[2,'r',1],[4,'r',2],[2,'r',2],[3,'r',4]]],['El Desván',[[6,'n',1],[2,'r',1],[3,'r',3],[1,'r',3],[2,'r',4]]],['La Grieta',[[6,'n',1],[2,'r',2],[1,'r',4]]],['Andén 4',[[5,'n',1],[1,'r',3]]],['Los Márgenes',[[4,'n',1],[2,'r',4]]],['La Polilla',[[3,'n',2]]],['Papel Mojado',[[2,'n',3],[1,'r',4]]]];
+let showShops=false,showHow=false;
+
+let who='nerea';try{who=localStorage.getItem('mg2-who')||'nerea'}catch(e){}
+const STEPS=[['escribe','Escribe'],['lectores','Que te lean'],['envia','Envía'],['vende','Vende']];
+
+function marked(i){const t=P[i],rs=[];
+  R.filter(c=>c.p===i).forEach(c=>{const s=t.indexOf(c.q);if(s>=0)rs.push([s,s+c.q.length,''])});
+  if(pass)AI[pass].items.filter(c=>c.p===i&&!st[c.id]).forEach(c=>{const s=t.indexOf(c.q);if(s>=0)rs.push([s,s+c.q.length,'a'])});
+  rs.sort((a,b)=>a[0]-b[0]);let o='',at=0;for(const[s,e,k]of rs){if(s<at)continue;o+=esc(t.slice(at,s))+`<mark${k?' class="a"':''}>${esc(t.slice(s,e))}</mark>`;at=e}return o+esc(t.slice(at))}
+function notes(i){
+  let h=R.filter(c=>c.p===i).map(c=>`<div class="nt"><p class="h">${esc(c.w)}</p><p>${esc(c.t)}</p>${c.rep.map(r=>`<p class="rep">Tú: ${esc(r)}</p>`).join('')}<div class="acts"><button class="link" type="button" data-reply="${c.id}">Contestar</button></div></div>`).join('');
+  if(pass)h+=AI[pass].items.filter(c=>c.p===i).map(c=>{const s=st[c.id];return`<div class="nt ai"><p class="h">Sugerencia de la IA</p><p>${esc(c.t)}</p>${c.r!==null?`<p class="sug"><del>${esc(c.q)}</del> ${c.r?'→ <ins>'+esc(c.r)+'</ins>':''}</p>`:''}${s?`<p class="rep">${s==='ok'?'Hecho.':'Lo dejas como estaba.'}</p>`:`<div class="acts"><button class="btn sm" type="button" data-ok="${c.id}">${c.r?'Cambiar':'Quitar'}</button><button class="link" type="button" data-no="${c.id}">Dejarlo así</button></div>`}</div>`}).join('');
+  return h}
+
+const V={};
+V.escribe=()=>{
+  if(who==='lucia')return`<div class="col"><h1>Tu libro ya está escrito</h1><p class="lede">«La luz de las naves» está en librerías.</p><div class="go"><a class="btn" href="#vende">Ver tus ventas</a></div></div>`;
+  if(!openEd)return`<div class="col"><h1>Tienes 4 notas nuevas en tu capítulo 3</h1><p class="lede">Javier e Irene están leyendo tu libro.</p><div class="go"><button class="btn" type="button" id="open">Abrir el capítulo</button></div></div>`;
+  return`<div class="ed"><div class="ed-top"><button class="link back" type="button" id="close">← Volver</button><span class="small">Se guarda solo · Solo lo ven tú, Javier e Irene</span></div>
+  <div><button class="btn light sm" type="button" id="aib">${pass?'IA: '+AI[pass].name+' · cambiar':'Pedir ayuda a la IA'}</button>${aiOpen?`<div class="aimenu">${Object.entries(AI).map(([k,a])=>`<button class="btn sm ${pass===k?'':'light'}" type="button" data-ai="${k}">${a.name}</button>`).join('')}${pass?'<button class="link" type="button" data-ai="off">Quitar la IA</button>':''}</div>`:''}</div>
+  <h2 class="chap">3. La guardería</h2>
+  ${pass==='opinion'?`<div class="opinion"><b>Lo que opina la IA</b><ul>${OPINION.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>`:''}
+  ${P.map((_,i)=>`<div class="row"><p class="ms" contenteditable="true" data-p="${i}">${marked(i)}</p><div class="notes">${notes(i)}</div></div>`).join('')}</div>`;
+};
+V.lectores=()=>{
+  if(who==='lucia')return`<div class="col"><h1>Tus lectores ya hicieron su parte</h1><p class="lede">9 personas leyeron tu libro entero antes de publicarlo.</p><div class="go"><a class="btn" href="#vende">Ver tus ventas</a></div></div>`;
+  if(rec.reading)return`<div class="col"><button class="link back" type="button" id="stopr">← Volver</button><h1>«${OTH.t}», de ${OTH.a}</h1><p class="lede">Lee con calma. Si algo te llama la atención, toca el párrafo y deja una nota.</p>
+   <div class="rd" style="margin-top:28px">${OTH.txt.map((t,i)=>`<p class="ms" data-rp="${i}" tabindex="0">${esc(t)}</p>${(RN[i]||[]).map(n=>`<p class="mine">Tu nota: ${esc(n)}</p>`).join('')}${pick===i?`<form id="fn" class="mine"><input id="nt-in" aria-label="Tu nota" placeholder="Tu nota" autocomplete="off"><div class="go" style="margin-top:10px"><button class="btn sm" type="submit">Guardar</button><button class="link" type="button" id="nt-x">Cancelar</button></div></form>`:''}`).join('')}</div>
+   <form class="q" id="fo"><h2>Para terminar</h2><label for="o1">¿Qué te ha gustado?<textarea id="o1"></textarea></label><label for="o2">¿Dónde te has perdido o aburrido?<textarea id="o2"></textarea></label><div class="go" style="margin-top:4px"><button class="btn" type="submit">Enviar a ${OTH.a}</button><span class="msg" id="fom" aria-live="polite"></span></div></form></div>`;
+  const full=READERS.filter(r=>r[1]===DONE).length;
+  const head=rec.done>=2?(rec.asked?['Listo, te leerán pronto','Te avisaremos cuando alguien empiece.','']:['Ya puedes pedir que te lean','Has leído dos capítulos de otros autores.','<button class="btn" type="button" id="ask">Pedir que me lean</button>']):['Lee un capítulo de otro autor y te leerán a ti','Por cada dos que lees, alguien lee el tuyo. Llevas uno.',`<button class="btn" type="button" id="read">Empezar a leer</button>`];
+  return`<div class="col"><h1>${head[0]}</h1><p class="lede">${head[1]}</p>${head[2]?`<div class="go">${head[2]}</div>`:''}
+  <div class="more"><button class="link" type="button" id="tr">${showReaders?'Ocultar':'Ver'} quién ha leído tu libro (${READERS.length})</button>
+  ${showReaders?`<ul class="list">${READERS.map(r=>`<li><span>${esc(r[0])}</span><span class="r small">${r[1]===DONE?'Hasta el final':'Hasta el capítulo '+r[1]}</span></li>`).join('')}</ul><p class="small" style="margin-top:10px">${full} lo han leído hasta el final. Esto cuenta para Extrarradio.</p>`:''}</div></div>`;
+};
+V.envia=()=>{
+  if(who==='lucia')return`<div class="col"><h1>Extrarradio eligió tu libro</h1><p class="lede">Salió el 6 de octubre. Sigues siendo la dueña de tu libro.</p><div class="go"><a class="btn" href="#vende">Ver tus ventas</a></div></div>`;
+  const full=READERS.filter(r=>r[1]===DONE).length;
+  return`<div class="col"><h1>Todavía no puedes enviar tu libro a <span class="xr">extrarradıo</span></h1>
+  <p class="lede">Te faltan ${TOTAL-DONE} capítulos por escribir y ${GOAL-full} lectores que lo terminen.</p>
+  <div class="go"><a class="btn" href="#escribe">Seguir escribiendo</a></div>
+  <div class="more"><button class="link" type="button" id="how">${showHow?'Ocultar':'¿Cómo funciona?'}</button>
+  ${showHow?`<div class="qa"><div><h3>¿Qué pasa cuando lo envío?</h3><p>La directora del sello lo lee y te contesta en menos de 60 días. Mientras, no lo ofreces a otros.</p></div><div><h3>¿Cuánto ganaría?</h3><p>Unos 4 o 5 € por cada libro de 20 €. En una editorial normal, unos 2 €.</p></div><div><h3>¿Tengo que pagar algo?</h3><p>No. Y sigues siendo la dueña de tu libro.</p></div></div>`:''}</div></div>`;
+};
+V.vende=()=>{
+  if(who==='nerea')return`<div class="col"><h1>Aquí verás tus ventas</h1><p class="lede">Cuando tu libro esté en librerías, verás cuánto cobras y cuándo.</p></div>`;
+  const rows=SHOPS.map(([n,os])=>({n,q:os.reduce((a,o)=>a+o[0],0),tot:os.reduce((a,o)=>a+o[0]*cut(o[1]),0),next:os.filter(o=>o[2]===2).reduce((a,o)=>a+o[0]*cut(o[1]),0),wait:os.some(o=>o[2]>=3)}));
+  const next=rows.reduce((a,r)=>a+r.next,0),books=rows.reduce((a,r)=>a+r.q,0);
+  return`<div class="col"><h1>El 5 de enero cobras ${eur(next)}</h1><p class="lede">Llevas ${books} libros vendidos en ${rows.length} librerías.</p>
+  <div class="go"><button class="btn" type="button" id="shops">${showShops?'Ocultar librerías':'Ver por librería'}</button></div>
+  ${showShops?`<ul class="list" style="margin-top:32px">${rows.map(r=>`<li><span>${esc(r.n)}</span><span class="r">${eur(r.tot)}</span><span class="s">${r.q} libros${r.wait?' · parte aún sin pagar por la librería':' · todo pagado'}</span></li>`).join('')}</ul>`:''}
+  <div class="more"><button class="link" type="button" id="how">${showHow?'Ocultar':'¿Cómo se calcula?'}</button>
+  ${showHow?`<div class="qa"><div><h3>¿Cuánto me llevo de cada libro?</h3><p>Unos 4,30 € la primera vez que una librería lo pide, y unos 5,25 € cuando vuelve a pedirlo.</p></div><div><h3>¿Cuándo cobro?</h3><p>El día 5 de cada mes, lo que las librerías pagaron el mes anterior.</p></div><div><h3>¿Ya he cobrado algo?</h3><p>Sí, 65,49 € el 5 de diciembre. Ya descontamos los 80 € del ISBN y la ficha, que adelantamos por ti.</p></div></div>`:''}</div></div>`;
+};
+
+const def=()=>who==='lucia'?'vende':'escribe';
+function render(keep){
+  let v=location.hash.slice(1);if(!V[v])v=def();const y=scrollY;
+  $('nav').innerHTML=STEPS.map(([k,l],i)=>`<a href="#${k}"${k===v?' aria-current="page"':''} class="${who==='lucia'&&i<3?'done':''}">${l}</a>`).join('');
+  $('main').innerHTML=V[v]();
+  $('swap').textContent=who==='nerea'?'Ver el ejemplo de una autora con el libro ya publicado':'Ver el ejemplo de una autora que está escribiendo';
+  if(keep)scrollTo(0,y);
+}
+const reset=()=>{showShops=showHow=showReaders=false};
+addEventListener('hashchange',()=>{$('toast').hidden=true;reset();render();scrollTo(0,0)});
+$('swap').addEventListener('click',()=>{$('toast').hidden=true;who=who==='nerea'?'lucia':'nerea';try{localStorage.setItem('mg2-who',who)}catch(e){}reset();history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0)});
+$('home').addEventListener('click',e=>{e.preventDefault();reset();history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0)});
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.id==='open'){openEd=true;render();scrollTo(0,0);return}
+  if(t.id==='close'){openEd=false;render();scrollTo(0,0);return}
+  if(t.id==='aib'){aiOpen=!aiOpen;render(1);return}
+  const k=t.dataset.ai;if(k){pass=k==='off'?null:k;aiOpen=false;render(1);if(pass)toast(pass==='opinion'?'La opinión de la IA está encima del texto.':'Las sugerencias están subrayadas en azul. Tú decides.');return}
+  if(t.dataset.ok){const c=AI[pass].items.find(x=>x.id===t.dataset.ok),before=P.slice();P[c.p]=P[c.p].replace(c.q,c.r).replace(/\s{2,}/g,' ').trim();st[c.id]='ok';render(1);toast('Hecho.',()=>{P=before;delete st[c.id];render(1)});return}
+  if(t.dataset.no){const id=t.dataset.no;st[id]='no';render(1);return}
+  if(t.dataset.reply){const n=t.closest('.nt');if(!n.querySelector('input')){n.insertAdjacentHTML('beforeend',`<form data-rf="${t.dataset.reply}"><input aria-label="Tu respuesta" placeholder="Escribe y pulsa Intro" autocomplete="off"></form>`);n.querySelector('input').focus()}return}
+  if(t.id==='read'){rec.reading=true;render();scrollTo(0,0);return}
+  if(t.id==='stopr'){rec.reading=false;render();scrollTo(0,0);return}
+  const p=t.closest('[data-rp]');if(p){pick=+p.dataset.rp;render(1);$('nt-in')&&$('nt-in').focus();return}
+  if(t.id==='nt-x'){pick=null;render(1);return}
+  if(t.id==='ask'){rec.asked=true;render(1);return}
+  if(t.id==='tr'){showReaders=!showReaders;render(1);return}
+  if(t.id==='how'){showHow=!showHow;render(1);return}
+  if(t.id==='shops'){showShops=!showShops;render(1);return}
+});
+document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('[data-rp]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick=+p.dataset.rp;render(1);$('nt-in')&&$('nt-in').focus()}});
+document.addEventListener('focusout',e=>{const p=e.target.closest&&e.target.closest('.ms[data-p]');if(!p)return;const i=+p.dataset.p,v=p.textContent.replace(/\s+/g,' ').trim();if(v!==P[i]){P[i]=v;render(1)}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.dataset.rf){const v=f.querySelector('input').value.trim();if(v){R.find(c=>c.id===f.dataset.rf).rep.push(v);render(1)}return}
+  if(f.id==='fn'){const v=$('nt-in').value.trim();if(!v)return;(RN[pick]=RN[pick]||[]).push(v);pick=null;render(1);return}
+  if(f.id==='fo'){if(!$('o1').value.trim()||!$('o2').value.trim()){$('fom').textContent='Contesta las dos, por favor.';return}rec.done=2;rec.reading=false;render();scrollTo(0,0);toast('Gracias. Javier recibirá tu lectura.')}
+});
+render();
+}
+</script>
+</body>
+</html>
