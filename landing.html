@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margen, el taller para autores</title>
+<meta name="description" content="Margen es la web del taller de autores de TuEditorial y el sello Extrarradio. Escribe con las notas de tus lectores al margen, lee a otros autores para que te lean, envía tu libro a Extrarradio y mira cuánto cobras por tus ventas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--fg:#2B2724;--mid:#6B645C;--rule:#ECE9E4;--soft:#F7F5F2;--blue:#3B63D6;--bluebg:#EEF2FD;--hi:#FBF0CF;--pink:#FF3EA5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--fg);font:18px/1.6 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,36px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+.col{max-width:640px;margin:0 auto}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.mg{display:inline-flex;align-items:center;gap:.3em;font-weight:700;letter-spacing:-.04em;font-size:24px;text-decoration:none;color:var(--fg)}
+.mg::before{content:"";width:3px;height:1em;background:var(--blue);border-radius:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav a{text-decoration:none;color:var(--mid);font-size:16px;padding:8px 0}
+nav a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--blue);color:#fff;font:600 18px 'Bricolage Grotesque',sans-serif;text-decoration:none;border-radius:26px}
+.btn:hover{background:#2F54BE}
+.btn.light{background:var(--bluebg);color:var(--blue)}
+.btn.light:hover{background:#E1E8FB}
+.go{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:32px}
+.lede{font-size:20px;color:var(--mid);margin-top:20px}
+.small{font-size:15px;color:var(--mid)}
+.hero{padding:clamp(64px,14vh,140px) 0 clamp(56px,10vh,110px)}
+.xr{position:relative;display:inline-block;font-weight:700;letter-spacing:-.04em}
+.xr::after{content:"";position:absolute;right:-.34em;top:-.02em;width:.24em;height:.24em;border-radius:50%;background:var(--pink)}
+.eyebrow{font-size:15px;font-weight:600;color:var(--blue);letter-spacing:.02em;margin-bottom:18px}
+section{padding:clamp(56px,9vh,96px) 0;border-top:1px solid var(--rule)}
+section h2{max-width:22ch}
+.intro{font-size:20px;color:var(--mid);margin-top:18px;max-width:58ch}
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps li{border-top:2px solid var(--rule);padding-top:18px}
+.steps li.on{border-color:var(--blue)}
+.steps .n{font-family:'Literata',Georgia,serif;font-size:15px;color:var(--mid)}
+.steps h3{margin-top:8px}
+.steps p{color:var(--mid);font-size:16px;margin-top:8px}
+.margin-demo{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:start;margin-top:48px}
+.passage{font:20px/1.8 'Literata',Georgia,serif;margin:0;max-width:60ch}
+mark{color:inherit;border-radius:3px;background:var(--hi);padding:0 1px}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.45}
+.note+.note{margin-top:10px}
+.note .h{font-size:14px;color:var(--mid);margin-bottom:2px}
+.note.ai{background:var(--bluebg)}
+.note.ai .h{color:var(--blue)}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px}
+.pts p{color:var(--mid);margin-top:10px}
+.hero{border-top:0}
+.money{font-size:clamp(52px,8vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg);margin-top:18px}
+.money span{color:var(--blue)}
+.list{list-style:none;margin:32px 0 0;padding:0;max-width:60ch}
+.list li{padding:14px 0;border-top:1px solid var(--rule);color:var(--mid)}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list b{color:var(--fg);font-weight:600}
+.cta{text-align:left}
+.cta .go{margin-top:28px}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px;padding-bottom:28px;font-size:14px;color:var(--mid)}
+footer a{color:var(--mid)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}.margin-demo{grid-template-columns:minmax(0,1fr);gap:20px}.pts{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:600px){body{font-size:17px}.lede,.intro{font-size:18px}.btn{width:100%}.go{display:grid}nav{gap:2px 16px}nav a{font-size:15px}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="landing.html" class="mg">margen</a><nav aria-label="Principal"><a href="#como">Cómo funciona</a><a href="#cobras">Cuánto cobras</a><a href="#empezar">Empezar</a></nav></div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div style="max-width:820px">
+      <p class="eyebrow">El taller de autores de TuEditorial</p>
+      <h1>Escribe tu libro con quien lo va a leer.</h1>
+      <p class="lede">Margen es el taller donde escribes, recibes notas de tus lectores al margen y envías tu libro a Extrarradio cuando esté listo.</p>
+      <div class="go">
+        <a class="btn" href="index.html">Probar la maqueta</a>
+        <a class="btn light" href="taller.html">Entrar al taller</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <h2>Un camino de cuatro pasos</h2>
+    <p class="intro">Sin ventanas raras ni menús: una cosa a la vez.</p>
+    <ol class="steps">
+      <li class="on"><span class="n">01</span><h3>Escribe</h3><p>Tu manuscrito, capítulo a capítulo, con las notas de tus lectores en el margen.</p></li>
+      <li><span class="n">02</span><h3>Que te lean</h3><p>Lee capítulos de otros autores. Por cada dos que lees, alguien lee el tuyo.</p></li>
+      <li><span class="n">03</span><h3>Envía</h3><p>Cuando tu libro esté listo y lo hayan leído hasta el final, lo envías a Extrarradio.</p></li>
+      <li><span class="n">04</span><h3>Vende</h3><p>Sigue tus ventas en cada librería y mira cuánto cobras y cuándo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Notas al margen, mientras escribes</h2>
+    <p class="intro">Tus lectores señalan lo que funciona y lo que se les cae. Tú decides qué cambiar.</p>
+    <div class="margin-demo">
+      <p class="passage">Arriba olía a cera de suelos y a algo dulce, como a plastilina. En una de las aulas, las sillitas estaban subidas a las mesas, patas arriba. En la pizarra, con tiza amarilla, alguien había escrito la fecha de <mark>mañana</mark>.</p>
+      <div>
+        <div class="note"><p class="h">Irene</p><p>Final perfecto. Tuve que seguir leyendo.</p></div>
+        <div class="note ai"><p class="h">Sugerencia de la IA</p><p>Revisa si «mañana» necesita una fecha. Tú decides.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Una editorial que lee contigo</h2>
+    <div class="pts">
+      <div><h3>Tu libro es tuyo</h3><p>No tienes que pagar nada para enviarlo. Sigues siendo el dueño de tu libro.</p></div>
+      <div><h3>Respuesta en plazo</h3><p>La directora del sello lee tu libro y te contesta en menos de 60 días.</p></div>
+      <div><h3>Ayuda cuando la pides</h3><p>La IA revisa faltas y te propone cambios. Lo que acepta o no lo decides tú.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cobras">
+  <div class="wrap">
+    <div class="col" style="max-width:640px;margin:0">
+      <h2>Cuánto cobras por cada libro</h2>
+      <p class="money">4,30 <span>€</span></p>
+      <p class="intro">por cada libro de 20 € la primera vez que una librería lo pide, y unos 5,25 € cuando vuelve a pedirlo.</p>
+      <ul class="list">
+        <li><b>Cobras el día 5 de cada mes</b>, con lo que las librerías pagaron el mes anterior.</li>
+        <li>No tienes que pagar nada para enviar tu libro.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="empezar">
+  <div class="wrap">
+    <div class="col cta" style="max-width:640px;margin:0">
+      <h2>Empieza por el primer capítulo</h2>
+      <p class="intro">Margen está en maqueta: nada se guarda ni se envía. Prueba el camino completo y decide después.</p>
+      <div class="go">
+        <a class="btn" href="index.html">Probar la maqueta</a>
+        <a class="btn light" href="taller.html">Ver el taller</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Margen, el taller de autores de TuEditorial. Maqueta con datos de ejemplo.</span><span><a href="index.html">Maqueta</a> · <a href="taller.html">Taller</a></span></div></footer>
+</body>
+</html>
