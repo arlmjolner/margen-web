@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Margen para autores</title>
-<meta name="claude:search" content="Web sencilla para autores del taller Margen y el sello Extrarradio. Fondo blanco y una sola cosa por pantalla: escribe con las notas de tus lectores al margen, lee a otros autores para que te lean, envía tu libro a Extrarradio y mira cuánto cobras por tus ventas en librerías. Diseño claro y tranquilo, con un azul suave para la acción principal.">
+<meta name="claude:search" content="Web sencilla para autores del taller Margen. Fondo blanco y una sola cosa por pantalla: escribe con las notas de tus lectores al margen, lee a otros autores para que te lean, envía tu libro y mira cuánto cobras por tus ventas en librerías. Diseño claro y tranquilo, con un azul suave para la acción principal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
@@ -60,8 +60,6 @@ main{padding:clamp(48px,10vh,110px) 0 80px}
 .qa h3{font-size:18px}
 .qa p{color:var(--mid);margin-top:4px}
 .small{font-size:15px;color:var(--mid)}
-.xr{position:relative;display:inline-block;font-weight:700;letter-spacing:-.04em}
-.xr::after{content:"";position:absolute;right:-.34em;top:-.02em;width:.24em;height:.24em;border-radius:50%;background:var(--pink)}
 /* capítulo */
 .back{display:inline-block;margin-bottom:20px}
 .ed-top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
@@ -178,16 +176,16 @@ V.lectores=()=>{
   const head=rec.done>=2?(rec.asked?['Listo, te leerán pronto','Te avisaremos cuando alguien empiece.','']:['Ya puedes pedir que te lean','Has leído dos capítulos de otros autores.','<button class="btn" type="button" id="ask">Pedir que me lean</button>']):['Lee un capítulo de otro autor y te leerán a ti','Por cada dos que lees, alguien lee el tuyo. Llevas uno.',`<button class="btn" type="button" id="read">Empezar a leer</button>`];
   return`<div class="col"><h1>${head[0]}</h1><p class="lede">${head[1]}</p>${head[2]?`<div class="go">${head[2]}</div>`:''}
   <div class="more"><button class="link" type="button" id="tr">${showReaders?'Ocultar':'Ver'} quién ha leído tu libro (${READERS.length})</button>
-  ${showReaders?`<ul class="list">${READERS.map(r=>`<li><span>${esc(r[0])}</span><span class="r small">${r[1]===DONE?'Hasta el final':'Hasta el capítulo '+r[1]}</span></li>`).join('')}</ul><p class="small" style="margin-top:10px">${full} lo han leído hasta el final. Esto cuenta para Extrarradio.</p>`:''}</div></div>`;
+  ${showReaders?`<ul class="list">${READERS.map(r=>`<li><span>${esc(r[0])}</span><span class="r small">${r[1]===DONE?'Hasta el final':'Hasta el capítulo '+r[1]}</span></li>`).join('')}</ul><p class="small" style="margin-top:10px">${full} lo han leído hasta el final.</p>`:''}</div></div>`;
 };
 V.envia=()=>{
-  if(who==='lucia')return`<div class="col"><h1>Extrarradio eligió tu libro</h1><p class="lede">Salió el 6 de octubre. Sigues siendo la dueña de tu libro.</p><div class="go"><a class="btn" href="#vende">Ver tus ventas</a></div></div>`;
+  if(who==='lucia')return`<div class="col"><h1>Una editora eligió tu libro</h1><p class="lede">Salió el 6 de octubre. Sigues siendo la dueña de tu libro.</p><div class="go"><a class="btn" href="#vende">Ver tus ventas</a></div></div>`;
   const full=READERS.filter(r=>r[1]===DONE).length;
-  return`<div class="col"><h1>Todavía no puedes enviar tu libro a <span class="xr">extrarradıo</span></h1>
+  return`<div class="col"><h1>Todavía no puedes enviar tu libro</h1>
   <p class="lede">Te faltan ${TOTAL-DONE} capítulos por escribir y ${GOAL-full} lectores que lo terminen.</p>
   <div class="go"><a class="btn" href="#escribe">Seguir escribiendo</a></div>
   <div class="more"><button class="link" type="button" id="how">${showHow?'Ocultar':'¿Cómo funciona?'}</button>
-  ${showHow?`<div class="qa"><div><h3>¿Qué pasa cuando lo envío?</h3><p>La directora del sello lo lee y te contesta en menos de 60 días. Mientras, no lo ofreces a otros.</p></div><div><h3>¿Cuánto ganaría?</h3><p>Unos 4 o 5 € por cada libro de 20 €. En una editorial normal, unos 2 €.</p></div><div><h3>¿Tengo que pagar algo?</h3><p>No. Y sigues siendo la dueña de tu libro.</p></div></div>`:''}</div></div>`;
+  ${showHow?`<div class="qa"><div><h3>¿Qué pasa cuando lo envío?</h3><p>Una editora lo lee y te contesta en menos de 60 días. Mientras, no lo ofreces a otros.</p></div><div><h3>¿Cuánto ganaría?</h3><p>Unos 4 o 5 € por cada libro de 20 €. En una editorial normal, unos 2 €.</p></div><div><h3>¿Tengo que pagar algo?</h3><p>No. Y sigues siendo la dueña de tu libro.</p></div></div>`:''}</div></div>`;
 };
 V.vende=()=>{
   if(who==='nerea')return`<div class="col"><h1>Aquí verás tus ventas</h1><p class="lede">Cuando tu libro esté en librerías, verás cuánto cobras y cuándo.</p></div>`;
