@@ -10,57 +10,68 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--fg:#2B2724;--mid:#6B645C;--rule:#ECE9E4;--soft:#F7F5F2;--blue:#3B63D6;--bluebg:#EEF2FD;--hi:#FBF0CF}
+:root{color-scheme:light;--bg:#fff;--fg:#2B2724;--mid:#6B645C;--rule:#E4DDD0;--soft:#F7F5F2;--blue:#3B63D6;--bluebg:#EEF2FD;--hi:#FBF0CF;--paper:#F3ECDF;--ink:#1E2433}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--fg);font:18px/1.6 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
-h1{font-size:clamp(40px,6vw,64px)}
-h2{font-size:clamp(28px,3.4vw,36px)}
-h3{font-size:20px}
+body{margin:0;background:var(--paper);color:var(--fg);font:18px/1.6 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,5.4vw,84px);letter-spacing:-.035em}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:22px}
 p{margin:0}
 a{color:inherit}
-.wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(3.5vw,18px);padding-right:max(3.5vw,18px)}
 .col{max-width:640px;margin:0 auto}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
-.mg{display:inline-flex;align-items:center;gap:.3em;font-weight:700;letter-spacing:-.04em;font-size:24px;text-decoration:none;color:var(--fg)}
+.mg{display:inline-flex;align-items:center;gap:.3em;font-weight:700;letter-spacing:-.04em;font-size:26px;text-decoration:none;color:var(--fg)}
 .mg::before{content:"";width:3px;height:1em;background:var(--blue);border-radius:2px}
 nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 nav a{text-decoration:none;color:var(--mid);font-size:16px;padding:8px 0}
 nav a:hover{color:var(--fg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--blue);color:#fff;font:600 18px 'Bricolage Grotesque',sans-serif;text-decoration:none;border-radius:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--blue);color:#fff;font:600 18px 'Bricolage Grotesque',sans-serif;text-decoration:none;border-radius:28px}
 .btn:hover{background:#2F54BE}
 .btn.light{background:var(--bluebg);color:var(--blue)}
 .btn.light:hover{background:#E1E8FB}
-.go{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:32px}
-.lede{font-size:20px;color:var(--mid);margin-top:20px}
+.go{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:36px}
+.lede{font-size:21px;color:var(--mid);margin-top:24px;max-width:46ch}
 .small{font-size:15px;color:var(--mid)}
-.hero{padding:clamp(64px,14vh,140px) 0 clamp(56px,10vh,110px)}
-section{padding:clamp(56px,9vh,96px) 0;border-top:1px solid var(--rule)}
+.hero{padding:clamp(40px,8vh,84px) 0 clamp(64px,11vh,120px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,88px);align-items:center}
+section{padding:clamp(64px,10vh,112px) 0;border-top:1px solid var(--rule)}
 section h2{max-width:22ch}
-.intro{font-size:20px;color:var(--mid);margin-top:18px;max-width:58ch}
-.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.steps li{border-top:2px solid var(--rule);padding-top:18px}
+.band{background:#fff;border-top:0}
+.dark{background:var(--blue);color:#fff;border-top:0}
+.dark h2,.dark .money{color:#fff}
+.dark .intro{color:rgba(255,255,255,.84)}
+.dark .money span{color:#C9D6FF}
+.dark .list li{color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.28)}
+.dark .list li:last-child{border-bottom-color:rgba(255,255,255,.28)}
+.dark .list b{color:#fff}
+.ink{background:var(--ink);color:#F3ECDF;border-top:0}
+.ink h2{color:#F3ECDF}
+.ink .intro{color:#B9B2A6}
+.ink .btn{background:#F3ECDF;color:var(--ink)}
+.ink .btn:hover{background:#fff}
+.ink .btn.light{background:transparent;color:#F3ECDF;box-shadow:inset 0 0 0 1.5px rgba(243,236,223,.4)}
+.intro{font-size:21px;color:var(--mid);margin-top:20px;max-width:58ch}
+.steps{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.steps li{border-top:2px solid var(--rule);padding-top:22px}
 .steps li.on{border-color:var(--blue)}
-.steps .n{font-family:'Literata',Georgia,serif;font-size:15px;color:var(--mid)}
-.steps h3{margin-top:8px}
-.steps p{color:var(--mid);font-size:16px;margin-top:8px}
-.margin-demo{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:start;margin-top:48px}
-.passage{font:20px/1.8 'Literata',Georgia,serif;margin:0;max-width:60ch}
+.steps .n{font-family:'Literata',Georgia,serif;font-size:16px;font-weight:600;color:var(--blue)}
+.steps h3{margin-top:10px}
+.steps p{color:var(--mid);font-size:17px;margin-top:10px}
+.margin-demo{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:start;background:#fff;border-radius:22px;padding:clamp(28px,3.2vw,48px);box-shadow:0 30px 60px -30px rgba(43,39,36,.3),0 2px 6px rgba(43,39,36,.06)}
+.passage{font:21px/1.8 'Literata',Georgia,serif;margin:0;max-width:60ch}
 mark{color:inherit;border-radius:3px;background:var(--hi);padding:0 1px}
-.note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.45}
-.note+.note{margin-top:10px}
+.note{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.45}
+.note+.note{margin-top:12px}
 .note .h{font-size:14px;color:var(--mid);margin-bottom:2px}
 .note.ai{background:var(--bluebg)}
 .note.ai .h{color:var(--blue)}
-.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px}
-.pts p{color:var(--mid);margin-top:10px}
-.hero{border-top:0;position:relative;overflow:hidden}
-.hero .wrap{position:relative}
-.hero .wrap::after{content:"";position:absolute;right:-6%;top:12%;width:min(38vw,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--bluebg),transparent 68%);z-index:-1;pointer-events:none}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:52px}
+.pts p{color:var(--mid);margin-top:12px;font-size:17px}
 .passage mark{background-size:0 100%;background-repeat:no-repeat;background-image:linear-gradient(var(--hi),var(--hi));transition:background-size .9s cubic-bezier(.16,1,.3,1) .5s}
-.marked{color:var(--fg)}
 .steps li{position:relative}
 .steps li::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--blue);transform-origin:left}
 .money{font-variant-numeric:tabular-nums}
@@ -77,18 +88,18 @@ mark{color:inherit;border-radius:3px;background:var(--hi);padding:0 1px}
 .js .steps.in li:nth-child(3)::before{transition-delay:.3s}
 .js .steps.in li:nth-child(4)::before{transition-delay:.45s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .note{opacity:1;transform:none}.js .steps li::before{transform:none}.passage mark{background-size:100% 100%}}
-.money{font-size:clamp(52px,8vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg);margin-top:18px}
+.money{font-size:clamp(60px,9vw,120px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg);margin-top:22px}
 .money span{color:var(--blue)}
-.list{list-style:none;margin:32px 0 0;padding:0;max-width:60ch}
-.list li{padding:14px 0;border-top:1px solid var(--rule);color:var(--mid)}
+.list{list-style:none;margin:36px 0 0;padding:0;max-width:60ch}
+.list li{padding:16px 0;border-top:1px solid var(--rule);color:var(--mid)}
 .list li:last-child{border-bottom:1px solid var(--rule)}
 .list b{color:var(--fg);font-weight:600}
 .cta{text-align:left}
-.cta .go{margin-top:28px}
+.cta .go{margin-top:32px}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px;padding-bottom:28px;font-size:14px;color:var(--mid)}
 footer a{color:var(--mid)}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}.margin-demo{grid-template-columns:minmax(0,1fr);gap:20px}.pts{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}.margin-demo{grid-template-columns:minmax(0,1fr);gap:20px}.pts{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:600px){body{font-size:17px}.lede,.intro{font-size:18px}.btn{width:100%}.go{display:grid}nav{gap:2px 16px}nav a{font-size:15px}.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -97,8 +108,8 @@ footer a{color:var(--mid)}
 
 <main>
 <section class="hero">
-  <div class="wrap">
-    <div style="max-width:820px">
+  <div class="wrap hero-grid">
+    <div>
       <h1>Escribe tu libro con quien lo va a leer.</h1>
       <p class="lede">Margen es el taller donde escribes, recibes notas de tus lectores al margen y envías tu libro a Extrarradio cuando esté listo.</p>
       <div class="go">
@@ -106,10 +117,17 @@ footer a{color:var(--mid)}
         <a class="btn light" href="taller.html">Entrar al taller</a>
       </div>
     </div>
+    <div class="margin-demo" id="demo">
+      <p class="passage">Arriba olía a cera de suelos y a algo dulce, como a plastilina. En una de las aulas, las sillitas estaban subidas a las mesas, patas arriba. En la pizarra, con tiza amarilla, alguien había escrito la fecha de <mark>mañana</mark>.</p>
+      <div>
+        <div class="note"><p class="h">Irene</p><p>Final perfecto. Tuve que seguir leyendo.</p></div>
+        <div class="note ai"><p class="h">Sugerencia de la IA</p><p>Revisa si «mañana» necesita una fecha. Tú decides.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="como">
+<section id="como" class="band">
   <div class="wrap">
     <h2>Un camino de cuatro pasos</h2>
     <p class="intro">Sin ventanas raras ni menús: una cosa a la vez.</p>
@@ -124,20 +142,6 @@ footer a{color:var(--mid)}
 
 <section>
   <div class="wrap">
-    <h2>Notas al margen, mientras escribes</h2>
-    <p class="intro">Tus lectores señalan lo que funciona y lo que se les cae. Tú decides qué cambiar.</p>
-    <div class="margin-demo" id="demo">
-      <p class="passage">Arriba olía a cera de suelos y a algo dulce, como a plastilina. En una de las aulas, las sillitas estaban subidas a las mesas, patas arriba. En la pizarra, con tiza amarilla, alguien había escrito la fecha de <mark>mañana</mark>.</p>
-      <div>
-        <div class="note"><p class="h">Irene</p><p>Final perfecto. Tuve que seguir leyendo.</p></div>
-        <div class="note ai"><p class="h">Sugerencia de la IA</p><p>Revisa si «mañana» necesita una fecha. Tú decides.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
     <h2>Una editorial que lee contigo</h2>
     <div class="pts rv">
       <div><h3>Tu libro es tuyo</h3><p>No tienes que pagar nada para enviarlo. Sigues siendo el dueño de tu libro.</p></div>
@@ -147,7 +151,7 @@ footer a{color:var(--mid)}
   </div>
 </section>
 
-<section id="cobras">
+<section id="cobras" class="dark">
   <div class="wrap">
     <div class="col" style="max-width:640px;margin:0">
       <h2>Cuánto cobras por cada libro</h2>
@@ -161,7 +165,7 @@ footer a{color:var(--mid)}
   </div>
 </section>
 
-<section id="empezar">
+<section id="empezar" class="ink">
   <div class="wrap">
     <div class="col cta" style="max-width:640px;margin:0">
       <h2>Empieza por el primer capítulo</h2>
