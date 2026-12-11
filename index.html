@@ -31,7 +31,7 @@ header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
 .mg{display:inline-flex;align-items:center;gap:.3em;font-weight:700;letter-spacing:-.04em;font-size:24px;text-decoration:none;color:var(--fg)}
 .mg::before{content:"";width:3px;height:1em;background:var(--blue);border-radius:2px}
 nav{display:flex;flex-wrap:wrap;gap:4px 24px}
-nav a{text-decoration:none;color:var(--mid);font-size:16px;padding:8px 0;border-bottom:2px solid transparent}
+nav a{text-decoration:none;color:var(--fg);font-size:17px;font-weight:600;padding:8px 0;border-bottom:2px solid transparent}
 nav a[aria-current=page]{color:var(--fg);border-color:var(--blue)}
 nav a:hover{color:var(--fg)}
 nav a.done::after{content:" ✓";color:var(--mid)}
@@ -99,9 +99,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="#" class="mg" id="home">margen</a><nav id="nav" aria-label="Tu camino"></nav></div></header>
+<header><div class="wrap"><a href="landing.html" class="mg" id="home">margen</a><nav id="nav" aria-label="Tu camino"></nav><a class="btn sm light" href="landing.html">Volver a la portada</a></div></header>
 <main class="wrap" id="main"></main>
-<footer><div class="wrap"><span>Maqueta con datos de ejemplo. Nada se guarda ni se envía.</span><button class="link" type="button" id="swap" style="font-size:14px;min-height:32px;padding:0"></button></div></footer>
+<footer><div class="wrap"><span>Maqueta con datos de ejemplo. Nada se guarda ni se envía.</span><button class="btn sm light" type="button" id="swap"></button></div></footer>
 <div id="toast" class="toast" hidden role="status"></div>
 
 <script>
@@ -206,7 +206,6 @@ function render(keep){
 const reset=()=>{showShops=showHow=showReaders=false};
 addEventListener('hashchange',()=>{$('toast').hidden=true;reset();render();scrollTo(0,0)});
 $('swap').addEventListener('click',()=>{$('toast').hidden=true;who=who==='nerea'?'lucia':'nerea';try{localStorage.setItem('mg2-who',who)}catch(e){}reset();history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0)});
-$('home').addEventListener('click',e=>{e.preventDefault();reset();history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0)});
 document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='open'){openEd=true;render();scrollTo(0,0);return}
   if(t.id==='close'){openEd=false;render();scrollTo(0,0);return}
