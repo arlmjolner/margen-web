@@ -43,9 +43,15 @@ section h2{max-width:22ch}
 .band{background:#fff;border-top:0}
 .dark{background:var(--blue);color:#fff;border-top:0}
 .dark h2,.dark .money{color:#fff}
-.dark .intro{color:rgba(255,255,255,.84)}
-.dark .money span{color:#C9D6FF}
-.dark .list li{color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.28)}
+.dark .intro{color:rgba(255,255,255,.94)}
+.dark .money span{color:#EEF2FD}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;max-width:760px}
+.card{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border-radius:18px;background:var(--bluebg)}
+.card .k{font-size:15px;font-weight:600;color:var(--blue)}
+.card .v{font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.card .d{font-size:15px;color:var(--mid)}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.dark .list li{color:rgba(255,255,255,.94);border-color:rgba(255,255,255,.28)}
 .dark .list li:last-child{border-bottom-color:rgba(255,255,255,.28)}
 .dark .list b{color:#fff}
 .ink{background:var(--ink);color:#F3ECDF;border-top:0}
@@ -94,29 +100,31 @@ mark{color:inherit;border-radius:3px;background:var(--hi);padding:0 1px}
 .list li{padding:16px 0;border-top:1px solid var(--rule);color:var(--mid)}
 .list li:last-child{border-bottom:1px solid var(--rule)}
 .list b{color:var(--fg);font-weight:600}
-.rep-wrap{margin-top:44px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.rep{width:100%;min-width:620px;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
-.rep th,.rep td{padding:16px 16px;border-top:1px solid var(--rule);text-align:left;vertical-align:top;line-height:1.45}
+.rep-wrap{margin-top:40px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rep{width:100%;max-width:760px;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
+.rep th,.rep td{padding:14px 12px;border-top:1px solid var(--rule);text-align:right;vertical-align:baseline}
+.rep th:first-child,.rep td:first-child{text-align:left}
 .rep tbody tr:last-child th,.rep tbody tr:last-child td{border-bottom:1px solid var(--rule)}
-.rep thead th{font-size:14px;font-weight:600;color:var(--mid);padding-top:0;padding-bottom:12px;border-top:0}
-.rep thead th.num,.rep td.num{text-align:right;white-space:nowrap}
-.rep tbody th{font-weight:700;width:20%}
-.rep .m{background:var(--bluebg)}
-.rep thead th.m{color:var(--blue)}
-.rep .tot td,.rep .tot th{font-weight:700;border-top:2px solid var(--fg)}
-.rep .sub{display:block;font-size:13px;color:var(--mid);font-weight:400;margin-top:2px}
-.note-s{margin-top:14px;font-size:14px;color:var(--mid)}
-.src-wrap{margin-top:56px}
-.src-wrap h3{font-size:20px;margin-bottom:6px}
-.srct{width:100%;border-collapse:collapse;font-size:15px}
-.srct th,.srct td{padding:12px 14px;border-top:1px solid var(--rule);text-align:left;vertical-align:top;line-height:1.4}
-.srct thead th{font-size:13px;color:var(--mid);font-weight:600;border-top:0;padding-top:0}
-.srct tbody tr:last-child td{border-bottom:1px solid var(--rule)}
-.srct a{color:var(--blue)}
-.srct td.yr{white-space:nowrap;color:var(--mid)}
-.warn{margin-top:22px;padding:18px 22px;background:#fff;border-radius:14px;font-size:15px;color:var(--mid);max-width:80ch;line-height:1.55}
-.warn b{color:var(--fg)}
-@media(max-width:820px){.rep th,.rep td{padding:14px 12px}}
+.rep thead th{font-size:14px;font-weight:600;color:var(--mid);border-top:0;padding-top:0;padding-bottom:10px}
+.rep tbody th{font-weight:600;color:var(--mid)}
+.rep td{color:var(--mid)}
+.rep tr.hl th{color:var(--fg);font-weight:700}
+.rep tr.hl td{color:var(--fg);font-weight:700;font-size:20px}
+.rep tr.hl.us td{color:var(--blue)}
+.rep .sum th,.rep .sum td{border-top:2px solid var(--fg);color:var(--fg);font-weight:700}
+.rep .sum th{color:var(--fg)}
+.note-s{margin-top:16px;font-size:14px;color:var(--mid);max-width:70ch}
+.fuentes{margin-top:48px;max-width:70ch;font-size:15px;color:var(--mid)}
+.fuentes summary{cursor:pointer;font-weight:600;color:var(--fg);font-size:16px;padding:8px 0;list-style:none}
+.fuentes summary::-webkit-details-marker{display:none}
+.fuentes summary::after{content:" +";color:var(--blue)}
+.fuentes[open] summary::after{content:" −"}
+.fuentes ul{margin:14px 0 0;padding:0;list-style:none}
+.fuentes li{padding:10px 0;border-top:1px solid var(--rule);line-height:1.5}
+.fuentes li b{color:var(--fg);font-weight:600}
+.fuentes a{color:var(--blue)}
+.fuentes p{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+@media(max-width:820px){.rep th,.rep td{padding:12px 8px;font-size:15px}.rep tr.hl td{font-size:17px}}
 .cta .go{margin-top:32px}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px;padding-bottom:28px;font-size:14px;color:var(--mid)}
@@ -177,8 +185,8 @@ footer a{color:var(--mid)}
   <div class="wrap">
     <div class="col" style="max-width:640px;margin:0">
       <h2>Cuánto cobras por cada libro</h2>
-      <p class="money rv" id="money">4,30 <span>€</span></p>
-      <p class="intro">por cada libro de 20 € la primera vez que una librería lo pide, y unos 5,25 € cuando vuelve a pedirlo.</p>
+      <p class="money rv" id="money">7,05 <span>€</span></p>
+      <p class="intro">desde 7,05 € por cada libro de 20 € que se vende a través de una librería.</p>
       <ul class="list">
         <li><b>Cobras el día 5 de cada mes</b>, con lo que las librerías pagaron el mes anterior.</li>
         <li>No tienes que pagar nada para enviar tu libro.</li>
@@ -190,53 +198,26 @@ footer a{color:var(--mid)}
 <section id="reparto">
   <div class="wrap">
     <h2>Quién cobra qué por cada libro de 20 €</h2>
-    <p class="intro">Reparto del precio de venta al público. Las columnas de Margen son supuestos de comisión, pasarela e impresión; las del mercado tradicional vienen de las fuentes de la tabla de abajo.</p>
+    <p class="intro">Lo que se queda cada parte del precio cuando el libro se vende en una librería.</p>
+    <div class="cards">
+      <div class="card"><span class="k">Tú</span><span class="v">7,05 €</span><span class="d">por libro vendido en librería</span></div>
+      <div class="card"><span class="k">Tu librería</span><span class="v">6,73 €</span><span class="d">con el 30–35 % de descuento</span></div>
+    </div>
     <div class="rep-wrap">
       <table class="rep">
         <thead>
-          <tr>
-            <th scope="col">Actor</th>
-            <th scope="col" class="num">Mercado tradicional</th>
-            <th scope="col" class="num m">Margen, venta directa <span class="sub" style="color:var(--mid);font-weight:400">supuesto</span></th>
-            <th scope="col" class="num m">Margen, vía librería <span class="sub" style="color:var(--mid);font-weight:400">supuesto</span></th>
-          </tr>
+          <tr><th scope="col">Quién</th><th scope="col">Mercado tradicional</th><th scope="col">Margen, vía librería</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Autor</th><td class="num">2 € <span class="sub">10 % del PVP</span></td><td class="num m">12,54 €</td><td class="num m">7,05 €</td></tr>
-          <tr><th scope="row">Agente</th><td class="num">No verificado</td><td class="num m">0 €</td><td class="num m">0 €</td></tr>
-          <tr><th scope="row">Editorial</th><td class="num">2 a 5 € <span class="sub">lo que queda</span></td><td class="num m">0 € <span class="sub">no es editorial</span></td><td class="num m">0 €</td></tr>
-          <tr><th scope="row">Distribuidora</th><td class="num">48 % <span class="sub">descuento medio; sin reparto fijo por libro</span></td><td class="num m">0 €</td><td class="num m">0 €</td></tr>
-          <tr><th scope="row">Librería</th><td class="num">5,87 € <span class="sub">descuento del 30,5 %</span></td><td class="num m">0 €</td><td class="num m">6,73 €</td></tr>
-          <tr><th scope="row">Margen</th><td class="num">0 €</td><td class="num m">3,00 €</td><td class="num m">1,50 €</td></tr>
-          <tr><th scope="row">Pasarela, impresión y otros</th><td class="num">Según cada caso</td><td class="num m">3,69 €</td><td class="num m">3,95 €</td></tr>
-          <tr><th scope="row">IVA (4 %)</th><td class="num">Incluido en el PVP</td><td class="num m">0,77 €</td><td class="num m">0,77 €</td></tr>
+          <tr class="hl us"><th scope="row">Autor</th><td>2 €</td><td>7,05 €</td></tr>
+          <tr class="hl us"><th scope="row">Librería</th><td>5,87 €</td><td>6,73 €</td></tr>
+          <tr><th scope="row">Editorial y distribuidora</th><td>El resto</td><td>0 €</td></tr>
+          <tr><th scope="row">Margen, pasarela, impresión e IVA</th><td>—</td><td>6,22 €</td></tr>
+          <tr class="sum"><th scope="row">Total</th><td>20 €</td><td>20 €</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note-s">Las cifras de Margen suman 20,00 € en ambas columnas. La distribuidora y la librería negocian entre sí, por eso sus filas no suman con las demás.</p>
-
-    <div class="src-wrap">
-      <h3>Datos de mercado y fuentes</h3>
-      <div class="rep-wrap">
-        <table class="srct">
-          <thead><tr><th scope="col">Dato</th><th scope="col">Cifra</th><th scope="col">Año</th><th scope="col">Fuente</th></tr></thead>
-          <tbody>
-            <tr><td>Autor, regalía habitual</td><td>8 a 15 % del PVP; 10 % lo común</td><td class="yr">2025</td><td><a href="https://www.lecturalia.com/blog/2025/03/20/cuanto-gana-un-escritor/">Lecturalia</a></td></tr>
-            <tr><td>Descuento medio a distribuidores</td><td>48,0 %</td><td class="yr">2014</td><td><a href="https://www.federacioneditores.org/img/documentos/Comercio_Interior_14.pdf">FGEE, Tabla 44</a></td></tr>
-            <tr><td>Descuento medio a librerías</td><td>30,5 %</td><td class="yr">2014</td><td><a href="https://www.federacioneditores.org/img/documentos/Comercio_Interior_14.pdf">FGEE, Tabla 44</a></td></tr>
-            <tr><td>Devolución anual de libros</td><td>30,8 % (33,3 % en editoriales muy grandes)</td><td class="yr">2014</td><td><a href="https://www.federacioneditores.org/img/documentos/Comercio_Interior_14.pdf">FGEE, Tabla 58</a></td></tr>
-            <tr><td>Distribuidora más librería</td><td>50 a 65 % del PVP</td><td class="yr">2012</td><td><a href="https://www.lecturalia.com/blog/2012/08/15/cuanto-cuesta-hacer-un-libro-y-ii/">Lecturalia</a></td></tr>
-            <tr><td>Editorial</td><td>23 a 45 % del PVP</td><td class="yr">2012</td><td><a href="https://www.lecturalia.com/blog/2012/08/15/cuanto-cuesta-hacer-un-libro-y-ii/">Lecturalia</a></td></tr>
-            <tr><td>Descuento máximo a lector (precio fijo)</td><td>5 % (10 % en ferias, 15 % a instituciones)</td><td class="yr">2007</td><td><a href="https://logistalibros.com/SiteAssets/static/files/Nota_Juridica_Precio_Fijo.pdf">Nota de Logista Libros</a></td></tr>
-            <tr><td>Autoedición KDP, ebook</td><td>35 % o 70 % del precio sin IVA</td><td class="yr">Actual</td><td><a href="https://kdp.amazon.com/es_ES/help/topic/G200644210">KDP, ayuda</a></td></tr>
-            <tr><td>Agente literario</td><td>Sin cifra verificada</td><td class="yr">—</td><td>Ninguna</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="warn">
-        <b>Antes de publicar:</b> los datos del sector son de 2014 y 2012. Conviene buscar la edición más reciente de la FGEE y de los estudios de precios.
-      </div>
-    </div>
+    <p class="note-s">En el mercado tradicional, la librería cobra el descuento medio del 30,5 %.</p>
   </div>
 </section>
 
@@ -247,13 +228,27 @@ footer a{color:var(--mid)}
       <p class="intro">Margen está en maqueta: nada se guarda ni se envía. Prueba el camino completo y decide después.</p>
       <div class="go">
         <a class="btn" href="index.html">Probar la maqueta</a>
-        <a class="btn light" href="taller.html">Ver el taller</a>
+        <a class="btn light" href="taller.html">Entrar al taller</a>
       </div>
     </div>
   </div>
 </section>
 </main>
 
+<div class="wrap"><details class="fuentes">
+      <summary>Datos de mercado y fuentes (2012–2014)</summary>
+      <ul>
+        <li><b>Autor, regalía habitual:</b> 8–15 % del PVP, 10 % lo común. <a href="https://www.lecturalia.com/blog/2025/03/20/cuanto-gana-un-escritor/">Lecturalia, 2025</a></li>
+        <li><b>Descuento medio a distribuidores:</b> 48,0 %. <a href="https://www.federacioneditores.org/img/documentos/Comercio_Interior_14.pdf">FGEE, 2014</a></li>
+        <li><b>Descuento medio a librerías:</b> 30,5 %. <a href="https://www.federacioneditores.org/img/documentos/Comercio_Interior_14.pdf">FGEE, 2014</a></li>
+        <li><b>Devolución anual de libros:</b> 30,8 % (33,3 % en editoriales muy grandes). <a href="https://www.federacioneditores.org/img/documentos/Comercio_Interior_14.pdf">FGEE, 2014</a></li>
+        <li><b>Distribuidora más librería:</b> 50–65 % del PVP. <a href="https://www.lecturalia.com/blog/2012/08/15/cuanto-cuesta-hacer-un-libro-y-ii/">Lecturalia, 2012</a></li>
+        <li><b>Editorial:</b> 23–45 % del PVP. <a href="https://www.lecturalia.com/blog/2012/08/15/cuanto-cuesta-hacer-un-libro-y-ii/">Lecturalia, 2012</a></li>
+        <li><b>Descuento máximo a lector (precio fijo):</b> 5 %; 10 % en ferias y 15 % a instituciones. <a href="https://logistalibros.com/SiteAssets/static/files/Nota_Juridica_Precio_Fijo.pdf">Logista Libros, 2007</a></li>
+        <li><b>Autoedición KDP, ebook:</b> 35 % o 70 % del precio sin IVA. <a href="https://kdp.amazon.com/es_ES/help/topic/G200644210">KDP, ayuda</a></li>
+      </ul>
+      <p>Conviene revisar la edición más reciente de la FGEE antes de publicar.</p>
+    </details></div>
 <footer><div class="wrap"><span>Margen, el taller de autores de TuEditorial. Maqueta con datos de ejemplo.</span><span><a href="index.html">Maqueta</a> · <a href="taller.html">Taller</a></span></div></footer>
 <script>
 (()=>{
@@ -262,7 +257,7 @@ footer a{color:var(--mid)}
   function count(el){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const t0=performance.now(),D=1000;
-    const tick=now=>{const p=Math.min((now-t0)/D,1),v=4.3*(1-Math.pow(1-p,3));
+    const tick=now=>{const p=Math.min((now-t0)/D,1),v=7.05*(1-Math.pow(1-p,3));
       el.firstChild.nodeValue=v.toFixed(2).replace('.',',')+' ';
       if(p<1)requestAnimationFrame(tick)};
     requestAnimationFrame(tick);
