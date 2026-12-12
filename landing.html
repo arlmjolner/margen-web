@@ -45,12 +45,20 @@ section h2{max-width:22ch}
 .dark h2,.dark .money{color:#fff}
 .dark .intro{color:rgba(255,255,255,.94)}
 .dark .money span{color:#EEF2FD}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;max-width:760px}
-.card{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border-radius:18px;background:var(--bluebg)}
-.card .k{font-size:15px;font-weight:600;color:var(--blue)}
-.card .v{font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
-.card .d{font-size:15px;color:var(--mid)}
-@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.rep-card{background:#fff;border-radius:18px;padding:8px 28px;margin-top:40px;max-width:820px;box-shadow:0 1px 2px rgba(43,39,36,.06),0 18px 40px -24px rgba(43,39,36,.25);overflow-x:auto}
+.rep{width:100%;min-width:520px;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums;color:var(--fg)}
+.rep th,.rep td{padding:16px 0;border-top:1px solid var(--rule);text-align:right;vertical-align:baseline}
+.rep th:first-child,.rep td:first-child{text-align:left}
+.rep tbody tr:first-child th,.rep tbody tr:first-child td{border-top:0}
+.rep thead th{font-size:13px;font-weight:600;color:var(--mid);border-top:0;padding-top:22px;padding-bottom:12px;letter-spacing:.01em}
+.rep tbody th{font-weight:500;color:var(--mid)}
+.rep td{font-weight:500}
+.rep tr.key th{color:var(--fg);font-weight:700}
+.rep tr.key td{font-weight:700;font-size:19px}
+.rep td.zero{color:var(--mid)}
+.rep tr.sum th,.rep tr.sum td{border-top:2px solid var(--fg);color:var(--fg);font-weight:700;padding-bottom:22px}
+.note-s{margin-top:18px;font-size:14px;color:var(--mid);max-width:70ch}
+@media(max-width:600px){.rep th,.rep td{padding:12px 0;font-size:15px}.rep tr.key td{font-size:17px}.rep-card{padding:4px 16px}}
 .dark .list li{color:rgba(255,255,255,.94);border-color:rgba(255,255,255,.28)}
 .dark .list li:last-child{border-bottom-color:rgba(255,255,255,.28)}
 .dark .list b{color:#fff}
@@ -100,20 +108,6 @@ mark{color:inherit;border-radius:3px;background:var(--hi);padding:0 1px}
 .list li{padding:16px 0;border-top:1px solid var(--rule);color:var(--mid)}
 .list li:last-child{border-bottom:1px solid var(--rule)}
 .list b{color:var(--fg);font-weight:600}
-.rep-wrap{margin-top:40px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.rep{width:100%;max-width:760px;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
-.rep th,.rep td{padding:14px 12px;border-top:1px solid var(--rule);text-align:right;vertical-align:baseline}
-.rep th:first-child,.rep td:first-child{text-align:left}
-.rep tbody tr:last-child th,.rep tbody tr:last-child td{border-bottom:1px solid var(--rule)}
-.rep thead th{font-size:14px;font-weight:600;color:var(--mid);border-top:0;padding-top:0;padding-bottom:10px}
-.rep tbody th{font-weight:600;color:var(--mid)}
-.rep td{color:var(--mid)}
-.rep tr.hl th{color:var(--fg);font-weight:700}
-.rep tr.hl td{color:var(--fg);font-weight:700;font-size:20px}
-.rep tr.hl.us td{color:var(--blue)}
-.rep .sum th,.rep .sum td{border-top:2px solid var(--fg);color:var(--fg);font-weight:700}
-.rep .sum th{color:var(--fg)}
-.note-s{margin-top:16px;font-size:14px;color:var(--mid);max-width:70ch}
 .fuentes{margin-top:48px;max-width:70ch;font-size:15px;color:var(--mid)}
 .fuentes summary{cursor:pointer;font-weight:600;color:var(--fg);font-size:16px;padding:8px 0;list-style:none}
 .fuentes summary::-webkit-details-marker{display:none}
@@ -192,6 +186,28 @@ footer a{color:var(--mid)}
         <li>No tienes que pagar nada para enviar tu libro.</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section id="reparto">
+  <div class="wrap">
+    <h2>Quién cobra qué por cada libro de 20 €</h2>
+    <p class="intro">Lo que se queda cada parte del precio cuando el libro se vende en una librería.</p>
+    <div class="rep-card">
+      <table class="rep">
+        <thead>
+          <tr><th scope="col">Quién</th><th scope="col">Mercado tradicional</th><th scope="col">Con Margen</th></tr>
+        </thead>
+        <tbody>
+          <tr class="key"><th scope="row">Autor</th><td>2 €</td><td>7,05 €</td></tr>
+          <tr class="key"><th scope="row">Librería</th><td>5,87 €</td><td>6,73 €</td></tr>
+          <tr><th scope="row">Editorial y distribuidora</th><td>El resto</td><td class="zero">0 €</td></tr>
+          <tr><th scope="row">Margen, pasarela, impresión e IVA</th><td>—</td><td>6,22 €</td></tr>
+          <tr class="sum"><th scope="row">Total</th><td>20 €</td><td>20 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-s">En el mercado tradicional, la librería cobra el descuento medio del 30,5 %.</p>
   </div>
 </section>
 
