@@ -94,7 +94,17 @@ mark{color:inherit;border-radius:3px;background:var(--hi);padding:0 1px}
 .list li{padding:16px 0;border-top:1px solid var(--rule);color:var(--mid)}
 .list li:last-child{border-bottom:1px solid var(--rule)}
 .list b{color:var(--fg);font-weight:600}
-.cta{text-align:left}
+.cmp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.cmp{width:100%;border-collapse:collapse;color:#fff;font-size:16px;margin-top:8px}
+.cmp caption{text-align:left;font-size:15px;color:rgba(255,255,255,.7);padding-bottom:12px;caption-side:top}
+.cmp th,.cmp td{padding:16px 14px;border-top:1px solid rgba(255,255,255,.28);text-align:left;vertical-align:top;line-height:1.45}
+.cmp thead th{font-size:14px;font-weight:600;color:rgba(255,255,255,.7);border-top:0;padding-top:0}
+.cmp tbody th{font-weight:600;width:32%}
+.cmp td{color:rgba(255,255,255,.9)}
+.cmp td:nth-child(3),.cmp thead th:nth-child(3){background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:1px solid rgba(255,255,255,.28)}
+.cmp tbody tr:last-child td:nth-child(3){border-bottom-color:rgba(255,255,255,.28)}
+@media(max-width:820px){.cmp-grid{grid-template-columns:minmax(0,1fr)}}
 .cta .go{margin-top:32px}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px;padding-bottom:28px;font-size:14px;color:var(--mid)}
@@ -152,7 +162,7 @@ footer a{color:var(--mid)}
 </section>
 
 <section id="cobras" class="dark">
-  <div class="wrap">
+  <div class="wrap cmp-grid">
     <div class="col" style="max-width:640px;margin:0">
       <h2>Cuánto cobras por cada libro</h2>
       <p class="money rv" id="money">4,30 <span>€</span></p>
@@ -161,6 +171,18 @@ footer a{color:var(--mid)}
         <li><b>Cobras el día 5 de cada mes</b>, con lo que las librerías pagaron el mes anterior.</li>
         <li>No tienes que pagar nada para enviar tu libro.</li>
       </ul>
+    </div>
+    <div>
+      <table class="cmp">
+        <caption>Por cada libro de 20 €</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Convencional</th><th scope="col">Margen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Lo que cobra el autor</th><td>Unos 1,92 € (10 % del precio sin IVA)</td><td>4,30 € la primera vez; 5,25 € en reposición</td></tr>
+          <tr><th scope="row">Cuándo cobras</th><td>Con retraso, descontadas las devoluciones</td><td>El día 5 de cada mes</td></tr>
+          <tr><th scope="row">Para enviarlo</th><td>Lo selecciona la editorial</td><td>No tienes que pagar nada</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:14px;color:rgba(255,255,255,.7)">Convencional: estimación del sector.</p>
     </div>
   </div>
 </section>
